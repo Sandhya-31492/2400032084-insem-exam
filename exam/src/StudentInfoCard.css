@@ -1,0 +1,67 @@
+/* Base styles for the info items */
+.student-info-card {
+  border: 1px solid #ccc;
+  padding: 15px;
+  margin: 20px auto;
+  max-width: 90%; /* Basic styling for centering */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  transition: all 0.3s ease; /* Smooth transition for layout changes */
+}
+
+.info-item {
+  padding: 8px 0;
+}
+
+.label {
+  font-weight: bold;
+  color: #333;
+  margin-right: 10px;
+}
+
+.value {
+  color: #555;
+}
+
+/* ======================================================
+VERTICAL Layout (Default for Mobile / Screens < 768px) 
+======================================================
+This is the default, so no media query is needed.
+Each info-item naturally stacks vertically (block display).
+*/
+.vertical-layout {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ======================================================
+HORIZONTAL Layout (For Desktop / Screens > 768px) 
+======================================================
+This section uses a CSS media query to apply the layout change.
+The component will change layout without relying *only* on the JS listener.
+*/
+@media (min-width: 769px) {
+  .horizontal-layout {
+    display: flex;
+    /* Arranges the info-items horizontally */
+    flex-direction: row; 
+    /* Centers items vertically in the card */
+    align-items: center; 
+    /* Ensures space between items */
+    justify-content: space-between; 
+    padding: 20px;
+  }
+  
+  .horizontal-layout .info-item {
+    /* Give each item equal space in the horizontal layout */
+    flex: 1; 
+    padding: 0 15px;
+    border-right: 1px solid #eee; /* Visual separator */
+    text-align: center;
+  }
+  
+  /* Remove the border from the last item */
+  .horizontal-layout .info-item:last-child {
+    border-right: none; 
+  }
+}
